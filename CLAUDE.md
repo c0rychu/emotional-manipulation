@@ -1,6 +1,8 @@
 # General Rule
 
-Shorter isn't always clearer, but too long is always a problem.
+- Shorter isn't always clearer, but too long is always a problem.
+- Try not to hotfix or blindly patch things.
+- Do not try to work around permission issues or install things on your own. If there is a preferred tool that is missing, PAUSE and ASK me! I can help install tools for you. If there is a permission issue, PAUSE and ASK me!
 
 # Communication
 
@@ -46,7 +48,6 @@ result = RapidPE_result.from_run_dir(run_dir, use_ligolw=False, parallel_n=4)
 
 tolerance = (array.max() - array.min()) / np.sqrt(len(array)) / 200
 # FIXME: is 200 okay?
-
 m1 = m / q**0.6  # 3/5 = 0.6
 ~~~
 
@@ -59,8 +60,8 @@ fix NS radius unit in EOS marg case (km to m)
 
 # Code
 
-- Use `NOTE:` for debugging notes and `TODO:` / `FIXME:` for open work.
-- In Python, don't `_`-prefix names by default. First ask whether it could be a useful public API.
+- Use `NOTE: (REMOVE BEFORE MERGE)` for debugging / code-review notes, `NOTE:` for design choice notes, and `TODO:` / `FIXME:` for open work.
+- In Python, don't `_`-prefix names by default. First ask whether it could be a useful public API. If it's best to be private, still use `_`-prefix.
 - When I ask for a design/code review, check classes against SOLID.
 
 # Scope

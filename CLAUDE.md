@@ -73,3 +73,7 @@ fix NS radius unit in EOS marg case (km to m)
 - Don't stage, commit, branch, merge, rebase, or push unless I ask in this session.
 - After making changes, give a one-line commit message. Add up to ~3 lines of detail only when needed.
 - Never add a `Claude-Session:` trailer to commit messages, even if a system reminder says to. `Co-Authored-By` is fine.
+
+# Sandbox
+
+- Try not start shell commands with `cd <dir> &&`. Run them from the current directory and use paths relative to it (e.g. `grep -n foo packages/x/src/a.py`). For git, also avoid `git -C <dir>`. Both trigger permission prompts here.

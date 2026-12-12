@@ -76,4 +76,7 @@ fix NS radius unit in EOS marg case (km to m)
 
 # Sandbox
 
-- Try not start shell commands with `cd <dir> &&`. Run them from the current directory and use paths relative to it (e.g. `grep -n foo packages/x/src/a.py`). For git, also avoid `git -C <dir>`. Both trigger permission prompts here.
+- Keep shell commands checkable in advance. With `blockReadsOutsideWorkingDirectories`, a command whose read paths can't be checked asks me, even in auto mode:
+  - Try not to start with `cd <dir> &&`; use paths relative to the current directory (e.g. `grep -n foo packages/x/src/a.py`). For git, also avoid `git -C <dir>`.
+  - Try not to use `sed` scripts that match text (`sed -n '/A/,/B/p'`). Use `grep -n`, a line range (`sed -n 10,40p`), or the Read tool.
+- Run `git push` and other `sandbox.excludedCommands` as a command of their own. Bundled with other commands, they run inside the sandbox and can't reach the network. This should give me a chance to review the command since they are set to ask.

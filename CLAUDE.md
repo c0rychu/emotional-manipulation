@@ -79,4 +79,8 @@ fix NS radius unit in EOS marg case (km to m)
 - Keep shell commands checkable in advance. With `blockReadsOutsideWorkingDirectories`, a command whose read paths can't be checked asks me, even in auto mode:
   - Try not to start with `cd <dir> &&`; use paths relative to the current directory (e.g. `grep -n foo packages/x/src/a.py`). For git, also avoid `git -C <dir>`.
   - Try not to use `sed` scripts that match text (`sed -n '/A/,/B/p'`). Use `grep -n`, a line range (`sed -n 10,40p`), or the Read tool.
-- Run `git push` and other `sandbox.excludedCommands` as a command of their own. Bundled with other commands, they run inside the sandbox and can't reach the network. This should give me a chance to review the command since they are set to ask.
+  - Edit files with the Edit tool, not `sed -i`, `perl -i` or shell redirects. Claude Code can't check what a sed script writes, so it asks me. For the same change across many files, one script is fine; I'll approve it.
+  - Write paths out in full. Don't put them in shell variables (`S=dir; cat $S/a.py`), since the check can't see what `$S` holds.
+- Run `git push` and other `sandbox.excludedCommands` as a command of their own. Bundled with other commands, they run inside the sandbox and can't reach the network. Running them alone also gives me a chance to review them, since they are set to ask.
+- Python environments are read-only on purpose: `uv sync`, `uv add`, `uv pip install` and the like are blocked. If a package is missing, tell me the command and I'll run it.
+- The sandbox hides SSH and GPG keys. If `git commit` fails on signing, don't add `--no-gpg-sign`. Give me the command, and I'll run it with `!`.
